@@ -1,0 +1,22 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agrocd-jenkins
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agrocd-jenkins
+  template:
+    metadata:
+      labels:
+        app: agrocd-jenkins
+    spec:
+      containers:
+        - name: agrocd-jenkins
+          image: shahid8256/agrocd-jenkins:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
